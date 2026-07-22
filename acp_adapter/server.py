@@ -1945,6 +1945,8 @@ class HermesACPAgent(acp.Agent):
 
             from agent.model_metadata import estimate_request_tokens_rough
 
+import utils.transport
+import utils.session
             original_count = len(state.history)
             # Include system prompt + tool schemas so the figure reflects real
             # request pressure, not a transcript-only underestimate (#6217).
