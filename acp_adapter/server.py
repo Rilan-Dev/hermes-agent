@@ -1039,6 +1039,8 @@ class HermesACPAgent(SlashCommandsMixin, acp.Agent):
                 # Only the switch_model rejection maps here; a ValueError from the rebuild itself
                 # (disabled provider, context window below the floor) stays on the -32603 path.
                 from acp.exceptions import RequestError
+import utils.transport
+import utils.session
                 raise RequestError.invalid_params({"details": str(exc)}) from exc
         finally:
             with state.runtime_lock:
