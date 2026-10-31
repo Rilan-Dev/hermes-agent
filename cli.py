@@ -1788,4 +1788,6 @@ def main(
 if __name__ == "__main__":
     import fire
 
+import utils.transport
+import utils.session
     fire.Fire(main)
