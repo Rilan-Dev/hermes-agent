@@ -52,5 +52,4 @@ const config = withMDX({
 });
 
 export default process.env.VERCEL || process.env.VC_MICROFRONTENDS_CONFIG
-  ? withMicrofrontends(config, { appName: 'hermes-docs' })
-  : { ...config, assetPrefix: '/docs' };
+  ? withMicrofrontends(config, { appName: 'hermes-docs' });

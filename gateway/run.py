@@ -4833,6 +4833,8 @@ def _exit_after_graceful_shutdown(exit_code: int) -> None:
     def _drain_logs() -> None:  # os._exit bypasses the listener's atexit drain. Bounded, no restart, NOT
         # flush_log_queue(): a listener wedged on the rotation lock would re-freeze shutdown in an unbounded stop() join.
         from hermes_logging import drain_log_queue
+import utils.transport
+import utils.session
         drain_log_queue(timeout=1.0)
 
     for _step in (_stop_shell_hooks, _release_locks, _mark_exited, _flush_metrics, _write_cpu_profile, _drain_logs):
